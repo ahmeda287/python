@@ -79,6 +79,9 @@ class Television:
     def __str__(self) -> str:
         """
         Method to return the current state of the television as a string.
+        If television is muted volume will return 0 regardless of state before it was muted
         :return: A string showing the power status, channel, and volume.
         """
+        if self.__muted:
+            return f"Power = {self.__status}, Channel = {self.__channel}, Volume = 0"
         return f"Power = {self.__status}, Channel = {self.__channel}, Volume = {self.__volume}"
