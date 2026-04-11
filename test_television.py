@@ -19,8 +19,9 @@ def test_mute():
     t = Television()
     t.power()
     t.volume_up()
-    t.mute()
     assert str(t) == "Power = True, Channel = 0, Volume = 1"
+    t.mute()
+    assert str(t) == "Power = True, Channel = 0, Volume = 0"
     t.mute()
     assert str(t) == "Power = True, Channel = 0, Volume = 1"
     t.power()
@@ -58,6 +59,7 @@ def test_volume_up():
     t.volume_up()
     assert str(t) == "Power = True, Channel = 0, Volume = 1"
     t.mute()
+    assert str(t) == "Power = True, Channel = 0, Volume = 0"
     t.volume_up()
     assert str(t) == "Power = True, Channel = 0, Volume = 2"
     t.volume_up()
@@ -66,6 +68,8 @@ def test_volume_up():
 
 def test_volume_down():
     t = Television()
+    t.volume_up()
+    t.volume_up()
     t.volume_down()
     assert str(t) == "Power = False, Channel = 0, Volume = 0"
     t.power()
@@ -73,7 +77,11 @@ def test_volume_down():
     t.volume_up()
     t.volume_down()
     assert str(t) == "Power = True, Channel = 0, Volume = 1"
+    t.volume_up()
     t.mute()
+    assert str(t) == "Power = True, Channel = 0, Volume = 0"
+    t.volume_down()
+    assert str(t) == "Power = True, Channel = 0, Volume = 1"
     t.volume_down()
     assert str(t) == "Power = True, Channel = 0, Volume = 0"
     t.volume_down()
